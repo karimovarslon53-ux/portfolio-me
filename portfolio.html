@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arslon Karimov - Django & Bot Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        .gradient-text { background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-text-2 { background: linear-gradient(135deg, #f093fb, #f5576c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .glass-hover:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .bg-grid { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+        .bg-gradient-radial { background: radial-gradient(ellipse at top, rgba(99,102,241,0.15), transparent 70%), radial-gradient(ellipse at bottom, rgba(139,92,246,0.1), transparent 70%); }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+        @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        @keyframes bounce-slow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+        .animate-bounce-slow { animation: bounce-slow 2s ease-in-out infinite; }
+        .profile-ring { position: relative; }
+        .profile-ring::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2, #f093fb); z-index: -1; animation: spin-slow 10s linear infinite; }
+        .profile-ring::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2, #f093fb); z-index: -1; filter: blur(20px); opacity: 0.5; animation: spin-slow 10s linear infinite; }
+        .skill-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .skill-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 1.5s ease; }
+        .project-card { position: relative; overflow: hidden; }
+        .project-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); transition: left 0.5s; }
+        .project-card:hover::before { left: 100%; }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(102,126,234,0.4); }
+        .btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .typing::after { content: '|'; animation: blink 1s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">ARSLON.</a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="nav-link hover:text-purple-400 transition-colors">Bosh sahifa</a>
+                <a href="#about" class="nav-link hover:text-purple-400 transition-colors">Men haqimda</a>
+                <a href="#skills" class="nav-link hover:text-purple-400 transition-colors">Ko'nikmalar</a>
+                <a href="#projects" class="nav-link hover:text-purple-400 transition-colors">Loyihalar</a>
+                <a href="#contact" class="nav-link hover:text-purple-400 transition-colors">Aloqa</a>
+            </div>
+            <a href="tel:+998914267764" class="hidden md:flex items-center gap-2 px-6 py-2 bg-green-500/20 text-green-400 rounded-full border border-green-500/30 hover:bg-green-500/30 transition-all">
+                <i class="fas fa-phone"></i>
+                <span class="text-sm font-medium">Qo'ng'iroq</span>
+            </a>
+            <button class="md:hidden text-white text-xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3">
+            <a href="#home" class="block py-2 hover:text-purple-400 transition-colors">Bosh sahifa</a>
+            <a href="#about" class="block py-2 hover:text-purple-400 transition-colors">Men haqimda</a>
+            <a href="#skills" class="block py-2 hover:text-purple-400 transition-colors">Ko'nikmalar</a>
+            <a href="#projects" class="block py-2 hover:text-purple-400 transition-colors">Loyihalar</a>
+            <a href="#contact" class="block py-2 hover:text-purple-400 transition-colors">Aloqa</a>
+            <a href="tel:+998914267764" class="block py-2 text-green-400">
+                <i class="fas fa-phone mr-2"></i>+998 91 426 77 64
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center bg-gradient-radial bg-grid relative pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-sm">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    Django & Bot Developer
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black leading-tight">
+                    Salom, men <br>
+                    <span class="gradient-text">Arslon</span> <span class="text-gray-400">Karimov</span>
+                </h1>
+
+                <p class="text-xl text-gray-400 max-w-lg typing" id="typing-text"></p>
+
+                <p class="text-gray-500 leading-relaxed">
+                    Xiva shahridan. Django frameworkida veb-ilovalar va Telegram botlar yaratishga ixtisoslashgan dasturchi. SQL bilan professional ishlash tajribasiga egaman.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="tel:+998914267764" class="btn-primary px-8 py-4 rounded-full font-semibold flex items-center gap-2">
+                        <i class="fas fa-phone"></i>
+                        Qo'ng'iroq qilish
+                    </a>
+                    <a href="https://t.me/kar_1mov_7" target="_blank" class="btn-secondary px-8 py-4 rounded-full font-semibold flex items-center gap-2">
+                        <i class="fab fa-telegram"></i>
+                        Telegram
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-6 pt-4">
+                    <a href="https://t.me/kar_1mov_7" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 hover:scale-110 transition-all">
+                        <i class="fab fa-telegram text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/kar_1mov_7" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/20 hover:scale-110 transition-all">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="mailto:karimovv.asco@gmail.com" class="w-12 h-12 glass rounded-full flex items-center justify-center text-red-400 hover:bg-red-500/20 hover:scale-110 transition-all">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="relative animate-float">
+                    <div class="profile-ring w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden glass">
+                        <div class="w-full h-full bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500 flex items-center justify-center">
+                            <span class="text-8xl md:text-9xl font-black text-white/90">AK</span>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 glass px-6 py-3 rounded-2xl">
+                        <div class="flex items-center gap-2">
+                            <i class="fab fa-python text-2xl text-yellow-400"></i>
+                            <div>
+                                <div class="text-xs text-gray-400">Asosiy til</div>
+                                <div class="font-bold">Python</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+            <a href="#about" class="text-gray-500 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-grid relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Men <span class="gradient-text">haqimda</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 reveal">
+                    <div class="glass rounded-2xl p-8 glass-hover transition-all">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Manzil</h3>
+                                <p class="text-gray-400">Xorazm viloyati, Xiva shahri, O'zbekiston</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-8 glass-hover transition-all">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                                <i class="fas fa-envelope text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Email</h3>
+                                <p class="text-gray-400">karimovv.asco@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="tel:+998914267764" class="glass rounded-2xl p-8 glass-hover transition-all block">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center text-green-400 shrink-0">
+                                <i class="fas fa-phone text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">Telefon</h3>
+                                <p class="text-gray-400">+998 91 426 77 64</p>
+                                <p class="text-green-400 text-sm mt-1"><i class="fas fa-check-circle mr-1"></i>Bog'lanish uchun bosing</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="space-y-6 reveal">
+                    <h3 class="text-2xl font-bold gradient-text-2">Backend Developer & Bot Builder</h3>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        Men Arslon Karimov, Xiva shahridan. Django frameworkida veb-ilovalar va Telegram botlar yaratishga ixtisoslashgan dasturchiman. SQL ma'lumotlar bazalari bilan professional ishlash tajribasiga egaman.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        Yangi loyihalar ustida ishlash, murakkab bot tizimlarini yaratish va samarali backend yechimlarini ishlab chiqish - mening asosiy yo'nalishlarim.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4">
+                        <div class="glass rounded-xl p-4 text-center glass-hover transition-all">
+                            <div class="text-3xl font-black gradient-text mb-1">3+</div>
+                            <div class="text-xs text-gray-500">Yil tajriba</div>
+                        </div>
+                        <div class="glass rounded-xl p-4 text-center glass-hover transition-all">
+                            <div class="text-3xl font-black gradient-text mb-1">15+</div>
+                            <div class="text-xs text-gray-500">Loyihalar</div>
+                        </div>
+                        <div class="glass rounded-xl p-4 text-center glass-hover transition-all">
+                            <div class="text-3xl font-black gradient-text mb-1">10+</div>
+                            <div class="text-xs text-gray-500">Botlar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-gradient-radial relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Ko'nikmalar & <span class="gradient-text">Texnologiyalar</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-yellow-400 mb-6">
+                        <i class="fab fa-python text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Python & Django</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Django</span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Django REST</span>
+                                <span class="text-purple-400">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-500/20 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-robot text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Telegram Botlar</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">aiogram</span>
+                                <span class="text-purple-400">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">python-telegram-bot</span>
+                                <span class="text-purple-400">80%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-500/20 flex items-center justify-center text-orange-400 mb-6">
+                        <i class="fas fa-database text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Ma'lumotlar bazasi</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">PostgreSQL</span>
+                                <span class="text-purple-400">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">SQL / ORM</span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-500/20 flex items-center justify-center text-purple-400 mb-6">
+                        <i class="fas fa-server text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 glass rounded-full text-sm">REST API</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Celery</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Redis</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Docker</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Nginx</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-500/20 flex items-center justify-center text-pink-400 mb-6">
+                        <i class="fas fa-tools text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Asboblar</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 glass rounded-full text-sm">Git</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">GitHub</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Linux</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">VS Code</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 glass-hover transition-all reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-green-500/20 flex items-center justify-center text-green-400 mb-6">
+                        <i class="fas fa-code text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Boshqalar</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 glass rounded-full text-sm">HTML/CSS</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Bootstrap</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Telegram API</span>
+                        <span class="px-3 py-1 glass rounded-full text-sm">Web Scraping</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-grid relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Loyihalar <span class="gradient-text">namunalari</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+                            <i class="fab fa-python mr-1"></i>Django
+                        </div>
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                            <i class="fas fa-robot mr-1"></i>Bot
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">E-Commerce Bot</h3>
+                    <p class="text-gray-400 text-sm mb-4">Telegram orqali buyurtma qilish tizimi. Django backend + aiogram bot. PostgreSQL ma'lumotlar bazasi.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">Django</span>
+                        <span class="text-xs glass px-2 py-1 rounded">PostgreSQL</span>
+                        <span class="text-xs glass px-2 py-1 rounded">aiogram</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+                            <i class="fab fa-python mr-1"></i>Django
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">CRM Tizimi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Mijozlar bilan ishlash tizimi. Django REST API + admin panel. SQLite ma'lumotlar bazasi.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">Django</span>
+                        <span class="text-xs glass px-2 py-1 rounded">DRF</span>
+                        <span class="text-xs glass px-2 py-1 rounded">SQLite</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                            <i class="fas fa-robot mr-1"></i>Bot
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Avto-Posting Bot</h3>
+                    <p class="text-gray-400 text-sm mb-4">Guruhlarga avtomatik post yuborish. Schedule + webhook. Celery va Redis bilan.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">python-telegram-bot</span>
+                        <span class="text-xs glass px-2 py-1 rounded">Celery</span>
+                        <span class="text-xs glass px-2 py-1 rounded">Redis</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">
+                            <i class="fab fa-python mr-1"></i>Django
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Blog Platforma</h3>
+                    <p class="text-gray-400 text-sm mb-4">To'liq funksionallikdagi blog tizimi. Django + PostgreSQL. REST API orqali mobil ilova uchun.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">Django</span>
+                        <span class="text-xs glass px-2 py-1 rounded">PostgreSQL</span>
+                        <span class="text-xs glass px-2 py-1 rounded">DRF</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                            <i class="fas fa-robot mr-1"></i>Bot
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Kurs Bot</h3>
+                    <p class="text-gray-400 text-sm mb-4">Online kurslar boti. To'lov tizimi, testlar, progress tracking. Django + aiogram.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">aiogram</span>
+                        <span class="text-xs glass px-2 py-1 rounded">Django</span>
+                        <span class="text-xs glass px-2 py-1 rounded">SQLite</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass rounded-2xl p-6 glass-hover transition-all reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                            <i class="fas fa-database mr-1"></i>SQL
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Ma'lumotlar tahlili</h3>
+                    <p class="text-gray-400 text-sm mb-4">Katta hajmdagi ma'lumotlarni tahlil qilish tizimi. Python + PostgreSQL + Pandas.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs glass px-2 py-1 rounded">Python</span>
+                        <span class="text-xs glass px-2 py-1 rounded">PostgreSQL</span>
+                        <span class="text-xs glass px-2 py-1 rounded">Pandas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-radial relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Aloqa <span class="gradient-text">qilish</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400">Loyiha taklifi yoki bot buyurtma uchun murojaat qiling</p>
+            </div>
+
+            <div class="glass rounded-3xl p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <a href="tel:+998914267764" class="bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform shadow-lg shadow-green-500/30">
+                        <i class="fas fa-phone-alt text-3xl mb-3"></i>
+                        <div class="font-bold text-lg">Qo'ng'iroq qilish</div>
+                        <div class="text-sm opacity-90">+998 91 426 77 64</div>
+                    </a>
+
+                    <a href="https://t.me/arslon_developer" target="_blank" class="bg-gradient-to-br from-cyan-500 to-blue-600 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform shadow-lg shadow-cyan-500/30">
+                        <i class="fab fa-telegram text-3xl mb-3"></i>
+                        <div class="font-bold text-lg">Telegram</div>
+                        <div class="text-sm opacity-90">@arslon_developer</div>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <a href="mailto:karimovv.asco@gmail.com" class="flex items-center gap-4 p-4 rounded-xl glass hover:bg-white/10 transition-all group">
+                        <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">Email</div>
+                            <div class="font-medium">karimovv.asco@gmail.com</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/arslon_developer" target="_blank" class="flex items-center gap-4 p-4 rounded-xl glass hover:bg-white/10 transition-all group">
+                        <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">Instagram</div>
+                            <div class="font-medium">@arslon_developer</div>
+                        </div>
+                    </a>
+                </div>
+
+              
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-2xl font-black gradient-text">ARSLON.</div>
+            <div class="text-gray-400 text-sm">Web Developer | Xiva, O'zbekiston</div>
+            <div class="flex gap-4">
+                <a href="tel:+998914267764" class="w-10 h-10 glass rounded-full flex items-center justify-center text-gray-400 hover:text-green-400 hover:bg-green-500/20 transition-all" title="Qo'ng'iroq qilish">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="https://t.me/arslon_developer" target="_blank" class="w-10 h-10 glass rounded-full flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/20 transition-all" title="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://www.instagram.com/arslon_developer" target="_blank" class="w-10 h-10 glass rounded-full flex items-center justify-center text-gray-400 hover:text-pink-400 hover:bg-pink-500/20 transition-all" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Call Button (Mobile) -->
+    <a href="tel:+998914267764" class="fixed bottom-6 right-6 md:hidden w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/40 z-50 animate-pulse">
+        <i class="fas fa-phone text-xl"></i>
+    </a>
+
+    <script>
+        // Typing effect
+        const texts = ['Django Developer', 'Bot Builder', 'Backend Developer', 'SQL Expert'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function type() {
+            const currentText = texts[textIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('bg-black/80');
+            } else {
+                nav.classList.remove('bg-black/80');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
