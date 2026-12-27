@@ -1,0 +1,17 @@
+# Maxfiy kalitlar va muhit fayllari
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+
+# Wrangler / Node
+.wrangler/
+node_modules/
+
+# Tizim fayllari
+.DS_Store
+Thumbs.db
